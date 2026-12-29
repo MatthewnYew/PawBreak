@@ -1,0 +1,483 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PawBreak</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAgMTIyIj4KPGVsbGlwc2UgY3g9IjE2MSIgY3k9IjExMCIgcng9IjEzNyIgcnk9IjgiIGZpbGw9IiNkZWQzYmYiLz4KPGcgc3Ryb2tlPSIjNDIyZjI5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0iI2ZmYWM2NCI+CjxwYXRoIGQ9Ik0xMDMgMTAzUTExMCAyOSAyMDIgMjZRMjY4IDI1IDI3NSA4N1EzMDcgODUgMjkzIDUxQzI4OCAzOCAzMDUgMzIgMzEyIDQ4UTMzNSAxMDggMjY5IDExMEgxMDZaIi8+CjxwYXRoIGZpbGw9IiNkOTcyNDAiIHN0cm9rZT0ibm9uZSIgZD0iTTE3OCAzMHEwIDQ2IDE3LTFtMTQgMHEtNCAzOSAxNSAzbTE1IDZxLTEwIDMyIDEyIDgiLz4KPHBhdGggZD0iTTM4IDY4TDM5IDEzUTQwIDQgNDkgMTFMODEgMzNROTggMjkgMTEzIDMzTDE0MSAxMlExNTEgNiAxNTEgMTdMMTUzIDY0UTE2OSAxMTAgMTAxIDExMFEyNCAxMTQgMzggNjhaIi8+CjxwYXRoIGZpbGw9IiNmZmRiYjAiIHN0cm9rZT0ibm9uZSIgZD0iTTQ0IDgyUTYwIDcxIDgzIDc5UTk3IDU3IDExMiA3OFExNDUgNzAgMTUxIDg1UTE0MyAxMDkgOTUgMTA3UTUyIDEwNyA0NCA4MiIvPgo8cGF0aCBzdHJva2U9Im5vbmUiIGZpbGw9IiNkOTcyNDAiIGQ9Ik03OSAzNnE3IDMzIDEyLTFtNiAwcTcgMzMgMTIgME00NyA0N1YyMUw2NyAzNk0xMjYgMzZsMTctMTR2MjUiLz4KPHBhdGggZmlsbD0ibm9uZSIgZD0iTTYwIDY2cTggOSAxNyAwbTM1IDBxOSA5IDE3IDBNODkgODJxMyA0IDctMXE0IDUgOCAxbS0xMi02aDdsLTMgNFpNNDcgNzdsLTIyLTRtMjMgMTItMjIgNG0xMTUtMTIgMjItNG0tMjIgMTIgMjEgNCIvPgo8cGF0aCBmaWxsPSIjZmZmMGQ4IiBkPSJNNDkgMTEwYy04LTIzIDMzLTIzIDMyIDBaTTEyMiAxMTBjLTUtMjQgMzYtMjQgMzQgMFoiLz4KPHBhdGggZD0iTTIxMiAxMDhxLTQtMjAgMzYtMjBsMjYtMSIvPgo8L2c+PHBhdGggc3Ryb2tlPSIjMzE3OTZlIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIGQ9Ik0xMiA1MmgxMUwxMiA2NGgxMU02IDI0aDE1TDYgNDBoMTUiLz4KPC9zdmc+Cg=="><style>*{box-sizing:border-box}body{margin:0;color:#203f39;background:#faf7ef;font:16px system-ui,sans-serif}header,footer,nav,.actions,#choices,strong{display:flex;align-items:center;justify-content:center;gap:10px}header{max-width:1080px;margin:auto;padding:25px;justify-content:space-between}strong{font-size:24px;letter-spacing:-1px}strong img{width:65px}button{font:inherit;font-size:14px;font-weight:600;color:inherit;background:none;border:0;cursor:pointer;border-radius:30px;padding:12px 18px}button:hover{background:#efe9dc}button:disabled{cursor:default;opacity:.65}#alerts,#reset,nav{border:1px solid #deddd2}main{max-width:620px;padding:10px 16px 32px;margin:auto;text-align:center}nav{width:max-content;margin:auto;border-radius:32px;gap:0;padding:4px;background:#f0ede4}nav [aria-pressed=true]{background:white;box-shadow:0 2px 4px #26342615}#mascot{display:block;width:240px;margin:36px auto -10px;position:relative}.photo{height:164px;object-fit:cover;border-radius:22px;border:5px solid white}.panel,figure{background:#fffefa;border-radius:32px;border:1px solid #e6e0d3;box-shadow:0 10px 32px #72582a0a;padding:38px 12px 24px}#status{font-weight:700;color:#31796e;letter-spacing:.06em}#clock{font-size:clamp(70px,17vw,112px);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.06em;margin:6px 0 20px}#choices{gap:4px;flex-wrap:wrap}#choices button{padding:10px clamp(7px,2vw,15px)}#choices [aria-pressed=true]{background:#ffe2c6;color:#843712}.actions{margin-top:28px}.primary{background:#205e52;color:white;padding:17px 36px;font-size:17px;min-width:215px}.primary:hover{background:#12483d}#reset{font-size:24px;padding:10px;width:56px}p,small{color:#63746f;font-size:14px}#hint{margin:20px 0 0}footer{margin:26px auto;justify-content:space-evenly;font-size:14px}small{font-size:12px}a{color:inherit}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}figure{margin:0;padding:10px;border-radius:20px}figure img{width:100%;height:175px;object-fit:cover;border-radius:14px}figcaption{padding:10px;font-size:13px}#shelf{margin-top:42px}[hidden]{display:none!important}@media(max-width:430px){header{padding:16px 12px}strong{font-size:20px}strong img{width:43px}button{font-size:13px;padding:11px}#mascot{margin-top:24px}}
+#cards figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+#cards figcaption{padding:8px 0 0;overflow-wrap:anywhere}
+@media(max-width:540px){
+  #cards{gap:6px}
+  #cards figure{padding:4px;border-radius:12px}
+  #cards figure img{border-radius:8px}
+  #cards figcaption{font-size:11px;padding:5px 0}
+}
+
+#mascot[hidden] + .panel{margin-top:24px;padding-top:24px}
+#preview{
+  display:block;
+  width:min(100%,360px,46vh);
+  height:auto;
+  aspect-ratio:1;
+  position:relative;
+  margin:18px auto 0;
+  border:0;
+  border-radius:18px;
+  background:#faf7ef;
+}
+
+#reward{display:block;width:100%;height:100%;border:0;object-fit:contain;border-radius:inherit}
+#custom{display:grid;grid-template-columns:2fr 3fr;gap:12px;max-width:440px;margin:20px auto 0;text-align:left}
+#custom label{min-width:0;font-size:13px;font-weight:600}
+#custom input{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #deddd2;border-radius:12px;background:#faf7ef;color:inherit;font:400 14px system-ui}
+#custom input:focus{outline:2px solid #31796e}
+.snapshot{position:relative;overflow:hidden;border-radius:14px}
+.snapshot span:not(:empty){position:absolute;bottom:0;left:0;width:100%;padding:6% 5%;color:white;background:linear-gradient(transparent,#14211eda);font-weight:700;text-shadow:0 1px 4px black;overflow-wrap:anywhere;line-height:1.2;font-size:clamp(10px,2vw,14px)}
+#caption:not(:empty){font-size:clamp(16px,4vw,22px)}
+#cards .snapshot span:not(:empty){max-height:100%;overflow:auto;background:#14211e99;padding:4%}
+@media(max-width:460px){#custom{grid-template-columns:1fr;gap:10px}#custom input{font-size:16px}}
+
+#cards button.snapshot{display:block;width:100%;padding:0;cursor:zoom-in}
+#cards button.snapshot:is(:hover,:focus-visible){outline:3px solid #31796e;outline-offset:2px}
+body:has(#viewer[open]){overflow:hidden}
+#viewer{width:min(92vw,720px);max-height:92dvh;padding:0;border:0;border-radius:22px;background:#fffefa;color:#203f39}
+#viewer::backdrop{background:rgb(10 28 24 / 72%)}
+.viewer-body{padding:12px 16px 16px}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:14px;overflow-wrap:anywhere}
+#dismiss{flex:none;width:42px;height:42px;padding:0;background:#f0ede4;font-size:26px}
+#expanded{display:block;width:100%;max-height:65dvh;object-fit:contain;border-radius:14px}
+#fullCaption{display:block;text-align:center;overflow-wrap:anywhere;margin-top:14px;font-size:18px;letter-spacing:normal}
+#fullCaption:empty{display:none}
+
+#download{flex:none;margin-left:auto;background:#205e52;color:white;height:42px;padding:0 14px}
+#download:hover{background:#12483d}
+#download:disabled{cursor:wait}
+@media(max-width:480px){
+  .viewer-bar{flex-wrap:wrap;gap:8px}
+  #details{flex-basis:100%}
+}
+
+#history{margin:36px auto}
+#sessions{width:100%;border-spacing:0;text-align:left;border:1px solid #deddd2;border-radius:20px;overflow:hidden;background:#fffefa;font-size:14px;font-variant-numeric:tabular-nums}
+#sessions :is(th,td){padding:14px 16px}
+#sessions th{background:#f0ede4;color:#205e52}
+#sessions tr+tr td{border-top:1px solid #eee9df}
+#sessions small{display:block;margin-top:4px}
+@media(max-width:420px){
+  nav{gap:0;max-width:100%}
+  nav button{padding:10px 8px;font-size:12px}
+  #sessions :is(th,td){padding:12px 6px;font-size:13px}
+}
+#alertInfo:empty{display:none}
+
+#saveNotice{margin:18px auto;padding:12px 16px;background:#fff0da;border:1px solid #efd1ab;border-radius:16px;color:#70401e;text-align:left;font-size:14px;line-height:1.5}
+#saveNotice b{display:block;margin-bottom:3px}
+#sessions tr.pauseHistory td{padding-block:8px;background:#f4f6ef;color:#23584d;font-size:13px}
+.pauseHistory span{display:inline-block;width:50%;padding:4px 0}
+@media(max-width:400px){.pauseHistory span{width:100%}}
+#sessions .expandable{cursor:pointer}
+#sessions tbody tr:is(:hover,:focus-within) td{background:#faf7ef}
+.pauseToggle{display:block;padding:5px 0 0;background:transparent;color:#176858;font-size:12px;white-space:nowrap}
+.pauseToggle::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:8px}
+.pauseToggle[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+</style></head>
+<body><header><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAgMTIyIj4KPGVsbGlwc2UgY3g9IjE2MSIgY3k9IjExMCIgcng9IjEzNyIgcnk9IjgiIGZpbGw9IiNkZWQzYmYiLz4KPGcgc3Ryb2tlPSIjNDIyZjI5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0iI2ZmYWM2NCI+CjxwYXRoIGQ9Ik0xMDMgMTAzUTExMCAyOSAyMDIgMjZRMjY4IDI1IDI3NSA4N1EzMDcgODUgMjkzIDUxQzI4OCAzOCAzMDUgMzIgMzEyIDQ4UTMzNSAxMDggMjY5IDExMEgxMDZaIi8+CjxwYXRoIGZpbGw9IiNkOTcyNDAiIHN0cm9rZT0ibm9uZSIgZD0iTTE3OCAzMHEwIDQ2IDE3LTFtMTQgMHEtNCAzOSAxNSAzbTE1IDZxLTEwIDMyIDEyIDgiLz4KPHBhdGggZD0iTTM4IDY4TDM5IDEzUTQwIDQgNDkgMTFMODEgMzNROTggMjkgMTEzIDMzTDE0MSAxMlExNTEgNiAxNTEgMTdMMTUzIDY0UTE2OSAxMTAgMTAxIDExMFEyNCAxMTQgMzggNjhaIi8+CjxwYXRoIGZpbGw9IiNmZmRiYjAiIHN0cm9rZT0ibm9uZSIgZD0iTTQ0IDgyUTYwIDcxIDgzIDc5UTk3IDU3IDExMiA3OFExNDUgNzAgMTUxIDg1UTE0MyAxMDkgOTUgMTA3UTUyIDEwNyA0NCA4MiIvPgo8cGF0aCBzdHJva2U9Im5vbmUiIGZpbGw9IiNkOTcyNDAiIGQ9Ik03OSAzNnE3IDMzIDEyLTFtNiAwcTcgMzMgMTIgME00NyA0N1YyMUw2NyAzNk0xMjYgMzZsMTctMTR2MjUiLz4KPHBhdGggZmlsbD0ibm9uZSIgZD0iTTYwIDY2cTggOSAxNyAwbTM1IDBxOSA5IDE3IDBNODkgODJxMyA0IDctMXE0IDUgOCAxbS0xMi02aDdsLTMgNFpNNDcgNzdsLTIyLTRtMjMgMTItMjIgNG0xMTUtMTIgMjItNG0tMjIgMTIgMjEgNCIvPgo8cGF0aCBmaWxsPSIjZmZmMGQ4IiBkPSJNNDkgMTEwYy04LTIzIDMzLTIzIDMyIDBaTTEyMiAxMTBjLTUtMjQgMzYtMjQgMzQgMFoiLz4KPHBhdGggZD0iTTIxMiAxMDhxLTQtMjAgMzYtMjBsMjYtMSIvPgo8L2c+PHBhdGggc3Ryb2tlPSIjMzE3OTZlIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIGQ9Ik0xMiA1MmgxMUwxMiA2NGgxMU02IDI0aDE1TDYgNDBoMTUiLz4KPC9zdmc+Cg==" alt="">PawBreak</strong><button id="alerts">Enable alerts</button></header>
+<main><p id="alertInfo" role="status"></p><nav><button id="focus" aria-pressed="true">Focus timer</button><button id="gallery" aria-pressed="false">My cats · 0</button><button id="log" aria-pressed="false">Log</button></nav>
+<aside id="saveNotice" role="status" hidden><b>Before you close PawBreak</b>
+<span id="saveReason"></span> Open a photo in My Cats and choose Download to keep a copy.</aside>
+<section id="timer">
+<img id="mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAgMTIyIj4KPGVsbGlwc2UgY3g9IjE2MSIgY3k9IjExMCIgcng9IjEzNyIgcnk9IjgiIGZpbGw9IiNkZWQzYmYiLz4KPGcgc3Ryb2tlPSIjNDIyZjI5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0iI2ZmYWM2NCI+CjxwYXRoIGQ9Ik0xMDMgMTAzUTExMCAyOSAyMDIgMjZRMjY4IDI1IDI3NSA4N1EzMDcgODUgMjkzIDUxQzI4OCAzOCAzMDUgMzIgMzEyIDQ4UTMzNSAxMDggMjY5IDExMEgxMDZaIi8+CjxwYXRoIGZpbGw9IiNkOTcyNDAiIHN0cm9rZT0ibm9uZSIgZD0iTTE3OCAzMHEwIDQ2IDE3LTFtMTQgMHEtNCAzOSAxNSAzbTE1IDZxLTEwIDMyIDEyIDgiLz4KPHBhdGggZD0iTTM4IDY4TDM5IDEzUTQwIDQgNDkgMTFMODEgMzNROTggMjkgMTEzIDMzTDE0MSAxMlExNTEgNiAxNTEgMTdMMTUzIDY0UTE2OSAxMTAgMTAxIDExMFEyNCAxMTQgMzggNjhaIi8+CjxwYXRoIGZpbGw9IiNmZmRiYjAiIHN0cm9rZT0ibm9uZSIgZD0iTTQ0IDgyUTYwIDcxIDgzIDc5UTk3IDU3IDExMiA3OFExNDUgNzAgMTUxIDg1UTE0MyAxMDkgOTUgMTA3UTUyIDEwNyA0NCA4MiIvPgo8cGF0aCBzdHJva2U9Im5vbmUiIGZpbGw9IiNkOTcyNDAiIGQ9Ik03OSAzNnE3IDMzIDEyLTFtNiAwcTcgMzMgMTIgME00NyA0N1YyMUw2NyAzNk0xMjYgMzZsMTctMTR2MjUiLz4KPHBhdGggZmlsbD0ibm9uZSIgZD0iTTYwIDY2cTggOSAxNyAwbTM1IDBxOSA5IDE3IDBNODkgODJxMyA0IDctMXE0IDUgOCAxbS0xMi02aDdsLTMgNFpNNDcgNzdsLTIyLTRtMjMgMTItMjIgNG0xMTUtMTIgMjItNG0tMjIgMTIgMjEgNCIvPgo8cGF0aCBmaWxsPSIjZmZmMGQ4IiBkPSJNNDkgMTEwYy04LTIzIDMzLTIzIDMyIDBaTTEyMiAxMTBjLTUtMjQgMzYtMjQgMzQgMFoiLz4KPHBhdGggZD0iTTIxMiAxMDhxLTQtMjAgMzYtMjBsMjYtMSIvPgo8L2c+PHBhdGggc3Ryb2tlPSIjMzE3OTZlIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIGQ9Ik0xMiA1MmgxMUwxMiA2NGgxMU02IDI0aDE1TDYgNDBoMTUiLz4KPC9zdmc+Cg==" alt="Sleeping ginger cat">
+<div class="panel">
+<div id="status" aria-live="polite">Ready to focus</div>
+<div id="clock" role="timer">25:00</div>
+<div class="snapshot" id="preview" hidden><img id="reward" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAgMTIyIj4KPGVsbGlwc2UgY3g9IjE2MSIgY3k9IjExMCIgcng9IjEzNyIgcnk9IjgiIGZpbGw9IiNkZWQzYmYiLz4KPGcgc3Ryb2tlPSIjNDIyZjI5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0iI2ZmYWM2NCI+CjxwYXRoIGQ9Ik0xMDMgMTAzUTExMCAyOSAyMDIgMjZRMjY4IDI1IDI3NSA4N1EzMDcgODUgMjkzIDUxQzI4OCAzOCAzMDUgMzIgMzEyIDQ4UTMzNSAxMDggMjY5IDExMEgxMDZaIi8+CjxwYXRoIGZpbGw9IiNkOTcyNDAiIHN0cm9rZT0ibm9uZSIgZD0iTTE3OCAzMHEwIDQ2IDE3LTFtMTQgMHEtNCAzOSAxNSAzbTE1IDZxLTEwIDMyIDEyIDgiLz4KPHBhdGggZD0iTTM4IDY4TDM5IDEzUTQwIDQgNDkgMTFMODEgMzNROTggMjkgMTEzIDMzTDE0MSAxMlExNTEgNiAxNTEgMTdMMTUzIDY0UTE2OSAxMTAgMTAxIDExMFEyNCAxMTQgMzggNjhaIi8+CjxwYXRoIGZpbGw9IiNmZmRiYjAiIHN0cm9rZT0ibm9uZSIgZD0iTTQ0IDgyUTYwIDcxIDgzIDc5UTk3IDU3IDExMiA3OFExNDUgNzAgMTUxIDg1UTE0MyAxMDkgOTUgMTA3UTUyIDEwNyA0NCA4MiIvPgo8cGF0aCBzdHJva2U9Im5vbmUiIGZpbGw9IiNkOTcyNDAiIGQ9Ik03OSAzNnE3IDMzIDEyLTFtNiAwcTcgMzMgMTIgME00NyA0N1YyMUw2NyAzNk0xMjYgMzZsMTctMTR2MjUiLz4KPHBhdGggZmlsbD0ibm9uZSIgZD0iTTYwIDY2cTggOSAxNyAwbTM1IDBxOSA5IDE3IDBNODkgODJxMyA0IDctMXE0IDUgOCAxbS0xMi02aDdsLTMgNFpNNDcgNzdsLTIyLTRtMjMgMTItMjIgNG0xMTUtMTIgMjItNG0tMjIgMTIgMjEgNCIvPgo8cGF0aCBmaWxsPSIjZmZmMGQ4IiBkPSJNNDkgMTEwYy04LTIzIDMzLTIzIDMyIDBaTTEyMiAxMTBjLTUtMjQgMzYtMjQgMzQgMFoiLz4KPHBhdGggZD0iTTIxMiAxMDhxLTQtMjAgMzYtMjBsMjYtMSIvPgo8L2c+PHBhdGggc3Ryb2tlPSIjMzE3OTZlIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIGQ9Ik0xMiA1MmgxMUwxMiA2NGgxMU02IDI0aDE1TDYgNDBoMTUiLz4KPC9zdmc+Cg==" alt="Your break companion"><span id="caption"></span></div>
+<div id="choices"><button data-time="1500">25 min</button><button data-time="2700">45 min</button><button data-time="3600">60 min</button><button data-time="10">10s demo</button></div>
+<div id="custom">
+<label>Cat tag<input id="tag" list="tags" placeholder="Pick or type a tag" maxlength="40" autocomplete="off"></label>
+<datalist id="tags"><option value="cute"><option value="orange"><option value="sleepy"><option value="funny"><option value="kitten"><option value="black"><option value="fluffy"></datalist>
+<label>Photo text<input id="words" placeholder="You earned this break!" maxlength="60"></label>
+</div>
+<div class="actions"><button class="primary" id="start">▶　Start focus</button><button id="reset" aria-label="Reset timer" title="Reset timer">↺</button></div>
+<p id="hint">Finish a focus session and take a break to collect a cat.</p>
+</div></section>
+<section id="shelf" hidden><h1>My cats</h1><p id="empty">Take your first break to meet a cat.</p><div id="cards"></div></section>
+<section id="history" hidden>
+<h1>Focus log</h1>
+<p id="noSessions">Start a timer to record your first session.</p>
+<table id="sessions" hidden><thead><tr><th>Started</th><th>Focused</th><th>Status</th></tr></thead><tbody id="entries"></tbody></table>
+</section>
+<p id="message" role="status"></p>
+<footer><span>Today</span><b id="minutes"></b><b id="breaks"></b></footer>
+<small>Cat photos by <a href="https://cataas.com">Cataas</a></small>
+</main>
+<dialog id="viewer" aria-label="Collected cat photo">
+  <div class="viewer-body">
+    <div class="viewer-bar"><span id="details"></span><button id="download" aria-label="Download photo">↓ Download</button><button id="dismiss" aria-label="Close photo" autofocus>×</button></div>
+    <p id="downloadError" role="status" hidden>Download unavailable. <a id="original" target="_blank" rel="noopener">Open photo to save it</a></p>
+    <img id="expanded" alt="Collected cat">
+    <strong id="fullCaption"></strong>
+  </div>
+</dialog>
+<script type="module">function fresh(duration=1500){
+  return {duration,left:duration*1000,phase:'ready',end:0}
+}
+function remaining(s,now){
+  return s.phase==='running'?Math.max(0,s.end-now):s.left
+}
+function toggle(s,now){
+  if(s.phase==='running'||s.phase==='paused'){
+    const action=s.phase==='running'?'Paused':'Resumed'
+    s={...s,events:[...(s.events||[]),{action,at:now}]}
+  }
+  if(s.phase==='running') return {...s,phase:'paused',left:remaining(s,now)}
+  return {...s,phase:'running',end:now+s.left}
+}
+function display(ms){
+  const n=Math.ceil(ms/1000)
+  return [Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')
+}
+
+function catUrl(tag=''){
+  const path=tag && !/^\.{1,2}$/.test(tag)?'/'+encodeURIComponent(tag):''
+  return 'https://cataas.com/cat'+path+'?json=true'
+}
+
+function logEntry(session,now,stopped=false){
+  if(session.phase==='ready'||!session.token)return null
+  const left=remaining(session,now)
+  return {
+    start:session.token,
+    ...(session.events?.length?{events:session.events}:{}),
+    elapsed:Math.max(0,session.duration*1000-left),
+    demo:session.duration===10,
+    status:left===0?'Completed':stopped?'Reset':session.phase==='paused'?'Paused':'Running'
+  }
+}
+function elapsedText(ms){
+  const seconds=Math.floor(ms/1000)
+  return Math.floor(seconds/60)+'m '+String(seconds%60).padStart(2,'0')+'s'
+}
+
+function tabTitle(phase,time,hidden){
+  if(phase==='break')return '🔔 Time for a break!'
+  if(!hidden||phase==='ready')return 'PawBreak'
+  return phase==='paused'?'⏸️ '+time+' — Paused':'🟢 '+time+' — Focusing'
+}
+const $=id=>document.getElementById(id)
+const prompts=['Stand up and stretch your arms.','Look away from the screen for 20 seconds.','Take a short walk and refill your water.','Relax your shoulders and take three slow breaths.']
+const key='pawbreak-v1'
+let saveFailed=false
+let data={session:fresh(),cats:[]}
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
+let s=data.session
+function save(){
+  data.session=s
+  try{localStorage.setItem(key,JSON.stringify(data));saveFailed=false}
+  catch{saveFailed=true;$('message').textContent='Unable to save changes in this browser.'}
+  updateNotice()
+}
+function eventText(event,start){
+  const date=new Date(event.at)
+  const time=date.toLocaleTimeString([], {hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+  const day=date.toDateString()===new Date(start).toDateString()?'':date.toLocaleDateString()+' '
+  return event.action+' at '+day+time
+}
+const expandedSessions=new Set()
+function renderLog(){
+  if($('history').hidden)return
+  const active=logEntry(s,Date.now())
+  const rows=data.history||[]
+  const entries=active?[active,...rows]:rows
+  $('noSessions').hidden=entries.length>0
+  $('sessions').hidden=!entries.length
+  $('entries').replaceChildren(...entries.flatMap(entry=>{
+    const row=document.createElement('tr')
+    const date=new Date(entry.start)
+    const start=row.insertCell()
+    start.textContent=date.toLocaleTimeString([], {hour12:false})
+    const day=document.createElement('small')
+    day.textContent=date.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})
+    start.append(day)
+    row.insertCell().textContent=elapsedText(entry.elapsed)
+    const status=row.insertCell()
+    status.textContent=entry.status
+    if(entry.demo){
+      const demo=document.createElement('small')
+      demo.textContent='Demo'
+      status.append(demo)
+    }
+    if(!entry.events?.length)return [row]
+    const detail=document.createElement('tr')
+    detail.className='pauseHistory'
+    detail.id='pauses-'+entry.start
+    row.className='expandable'
+    const button=document.createElement('button')
+    button.type='button'
+    button.className='pauseToggle'
+    button.setAttribute('aria-controls',detail.id)
+    button.setAttribute('aria-label','Pause history for '+date.toLocaleString())
+    const count=entry.events.filter(e=>e.action==='Paused').length
+    button.textContent=count===1?'1 pause':count+' pauses'
+    status.append(button)
+    function setOpen(open){
+      detail.hidden=!open
+      button.setAttribute('aria-expanded',String(open))
+      if(open)expandedSessions.add(entry.start)
+      else expandedSessions.delete(entry.start)
+    }
+    setOpen(expandedSessions.has(entry.start))
+    row.onclick=()=>setOpen(detail.hidden)
+    const cell=detail.insertCell()
+    cell.colSpan=3
+    for(const event of entry.events){
+      const item=document.createElement('span')
+      item.textContent=eventText(event,entry.start)
+      cell.append(item)
+    }
+    return [row,detail]
+  }))
+}
+function selectTab(tab){
+  for(const [id,panel] of Object.entries({focus:'timer',gallery:'shelf',log:'history'})){
+    $(panel).hidden=id!==tab
+    $(id).setAttribute('aria-pressed',String(id===tab))
+  }
+  renderLog()
+  clock()
+}
+for(const id of ['focus','gallery','log'])$(id).onclick=()=>selectTab(id)
+function picture(img,id){
+  img.onerror=()=>{img.onerror=null;img.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAgMTIyIj4KPGVsbGlwc2UgY3g9IjE2MSIgY3k9IjExMCIgcng9IjEzNyIgcnk9IjgiIGZpbGw9IiNkZWQzYmYiLz4KPGcgc3Ryb2tlPSIjNDIyZjI5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0iI2ZmYWM2NCI+CjxwYXRoIGQ9Ik0xMDMgMTAzUTExMCAyOSAyMDIgMjZRMjY4IDI1IDI3NSA4N1EzMDcgODUgMjkzIDUxQzI4OCAzOCAzMDUgMzIgMzEyIDQ4UTMzNSAxMDggMjY5IDExMEgxMDZaIi8+CjxwYXRoIGZpbGw9IiNkOTcyNDAiIHN0cm9rZT0ibm9uZSIgZD0iTTE3OCAzMHEwIDQ2IDE3LTFtMTQgMHEtNCAzOSAxNSAzbTE1IDZxLTEwIDMyIDEyIDgiLz4KPHBhdGggZD0iTTM4IDY4TDM5IDEzUTQwIDQgNDkgMTFMODEgMzNROTggMjkgMTEzIDMzTDE0MSAxMlExNTEgNiAxNTEgMTdMMTUzIDY0UTE2OSAxMTAgMTAxIDExMFEyNCAxMTQgMzggNjhaIi8+CjxwYXRoIGZpbGw9IiNmZmRiYjAiIHN0cm9rZT0ibm9uZSIgZD0iTTQ0IDgyUTYwIDcxIDgzIDc5UTk3IDU3IDExMiA3OFExNDUgNzAgMTUxIDg1UTE0MyAxMDkgOTUgMTA3UTUyIDEwNyA0NCA4MiIvPgo8cGF0aCBzdHJva2U9Im5vbmUiIGZpbGw9IiNkOTcyNDAiIGQ9Ik03OSAzNnE3IDMzIDEyLTFtNiAwcTcgMzMgMTIgME00NyA0N1YyMUw2NyAzNk0xMjYgMzZsMTctMTR2MjUiLz4KPHBhdGggZmlsbD0ibm9uZSIgZD0iTTYwIDY2cTggOSAxNyAwbTM1IDBxOSA5IDE3IDBNODkgODJxMyA0IDctMXE0IDUgOCAxbS0xMi02aDdsLTMgNFpNNDcgNzdsLTIyLTRtMjMgMTItMjIgNG0xMTUtMTIgMjItNG0tMjIgMTIgMjEgNCIvPgo8cGF0aCBmaWxsPSIjZmZmMGQ4IiBkPSJNNDkgMTEwYy04LTIzIDMzLTIzIDMyIDBaTTEyMiAxMTBjLTUtMjQgMzYtMjQgMzQgMFoiLz4KPHBhdGggZD0iTTIxMiAxMDhxLTQtMjAgMzYtMjBsMjYtMSIvPgo8L2c+PHBhdGggc3Ryb2tlPSIjMzE3OTZlIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIGQ9Ik0xMiA1MmgxMUwxMiA2NGgxMU02IDI0aDE1TDYgNDBoMTUiLz4KPC9zdmc+Cg==';img.className=''}
+  img.className=id?'photo':''
+  img.src=id?'https://cataas.com/cat/'+encodeURIComponent(id)+'?width=480':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAgMTIyIj4KPGVsbGlwc2UgY3g9IjE2MSIgY3k9IjExMCIgcng9IjEzNyIgcnk9IjgiIGZpbGw9IiNkZWQzYmYiLz4KPGcgc3Ryb2tlPSIjNDIyZjI5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0iI2ZmYWM2NCI+CjxwYXRoIGQ9Ik0xMDMgMTAzUTExMCAyOSAyMDIgMjZRMjY4IDI1IDI3NSA4N1EzMDcgODUgMjkzIDUxQzI4OCAzOCAzMDUgMzIgMzEyIDQ4UTMzNSAxMDggMjY5IDExMEgxMDZaIi8+CjxwYXRoIGZpbGw9IiNkOTcyNDAiIHN0cm9rZT0ibm9uZSIgZD0iTTE3OCAzMHEwIDQ2IDE3LTFtMTQgMHEtNCAzOSAxNSAzbTE1IDZxLTEwIDMyIDEyIDgiLz4KPHBhdGggZD0iTTM4IDY4TDM5IDEzUTQwIDQgNDkgMTFMODEgMzNROTggMjkgMTEzIDMzTDE0MSAxMlExNTEgNiAxNTEgMTdMMTUzIDY0UTE2OSAxMTAgMTAxIDExMFEyNCAxMTQgMzggNjhaIi8+CjxwYXRoIGZpbGw9IiNmZmRiYjAiIHN0cm9rZT0ibm9uZSIgZD0iTTQ0IDgyUTYwIDcxIDgzIDc5UTk3IDU3IDExMiA3OFExNDUgNzAgMTUxIDg1UTE0MyAxMDkgOTUgMTA3UTUyIDEwNyA0NCA4MiIvPgo8cGF0aCBzdHJva2U9Im5vbmUiIGZpbGw9IiNkOTcyNDAiIGQ9Ik03OSAzNnE3IDMzIDEyLTFtNiAwcTcgMzMgMTIgME00NyA0N1YyMUw2NyAzNk0xMjYgMzZsMTctMTR2MjUiLz4KPHBhdGggZmlsbD0ibm9uZSIgZD0iTTYwIDY2cTggOSAxNyAwbTM1IDBxOSA5IDE3IDBNODkgODJxMyA0IDctMXE0IDUgOCAxbS0xMi02aDdsLTMgNFpNNDcgNzdsLTIyLTRtMjMgMTItMjIgNG0xMTUtMTIgMjItNG0tMjIgMTIgMjEgNCIvPgo8cGF0aCBmaWxsPSIjZmZmMGQ4IiBkPSJNNDkgMTEwYy04LTIzIDMzLTIzIDMyIDBaTTEyMiAxMTBjLTUtMjQgMzYtMjQgMzQgMFoiLz4KPHBhdGggZD0iTTIxMiAxMDhxLTQtMjAgMzYtMjBsMjYtMSIvPgo8L2c+PHBhdGggc3Ryb2tlPSIjMzE3OTZlIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIGQ9Ik0xMiA1MmgxMUwxMiA2NGgxMU02IDI0aDE1TDYgNDBoMTUiLz4KPC9zdmc+Cg=='
+}
+const viewer=$('viewer')
+$('dismiss').onclick=()=>viewer.close()
+viewer.onclick=event=>{
+  if(event.target===viewer)viewer.close()
+}
+function confirmLeave(event){
+  if(!data.cats.length)return
+  event.preventDefault()
+  event.returnValue=true
+}
+function updateNotice(){
+  $('saveNotice').hidden=!data.cats.length
+  if(!data.cats.length)return
+  window.addEventListener('beforeunload',confirmLeave)
+  $('saveReason').textContent=saveFailed
+    ? 'This browser could not save your changes. Closing this tab will lose any unsaved cats.'
+    : 'Your cats are stored only in this browser. If you browse privately or clear site data on exit, closing the browser can remove all saved cats.'
+}
+function collection(){
+  updateNotice()
+  $('gallery').textContent='My cats · '+data.cats.length
+  $('empty').hidden=!!data.cats.length
+  $('cards').replaceChildren(...data.cats.map(c=>{
+    const f=document.createElement('figure'),img=new Image(),label=document.createElement('figcaption')
+    img.loading='lazy'
+    img.alt='Cat collected after a break'
+    picture(img,c.id)
+    label.textContent=(c.duration===10?'Demo':c.duration/60+' min')+' · '+new Date(c.date).toLocaleDateString()
+    const frame=document.createElement('button'),caption=document.createElement('span')
+    frame.className='snapshot'
+    caption.textContent=c.words||''
+    frame.append(img,caption)
+    if(c.tag)label.textContent+=' · #'+c.tag
+    frame.setAttribute('aria-haspopup','dialog')
+    frame.setAttribute('aria-label','Enlarge cat photo · '+label.textContent)
+    frame.onclick=()=>{
+      $('expanded').src=img.currentSrc||img.src
+      $('details').textContent=label.textContent
+      $('fullCaption').textContent=caption.textContent
+      $('downloadError').hidden=true
+      $('original').href=$('expanded').src
+      viewer.showModal()
+    }
+    f.append(frame,label)
+    return f
+  }))
+  const today=data.cats.filter(c=>c.duration!==10&&new Date(c.date).toDateString()===new Date().toDateString())
+  $('minutes').textContent=today.reduce((sum,c)=>sum+c.duration/60,0)+' min focused'
+  $('breaks').textContent=today.length+' breaks'
+}
+async function loadCat(session){
+  try{
+    const request=tag=>fetch(catUrl(tag),{cache:'no-store',signal:AbortSignal.timeout(7000)})
+    let res=await request(session.tag)
+    if(session.tag && [400,404].includes(res.status)){
+      if(session.token!==s.token)return
+      $('message').textContent='No match for this tag. Picking a random cat instead.'
+      s.tag=''
+      res=await request('')
+    }
+    if(!res.ok) throw Error()
+    const cat=await res.json(),id=cat.id||cat._id
+    if(!id||typeof id!=='string') throw Error()
+    if(session.token!==s.token)return
+    s.id=id
+    save()
+    if(s.phase==='break')picture($('reward'),id)
+  }catch{
+    if(session.token===s.token)$('message').textContent='Cataas is unavailable. Ginger will join you for this break.'
+  }
+}
+let audio
+function unlockSound(){
+  try{audio??=new AudioContext();audio.resume().catch(()=>{})}catch{}
+}
+function playSound(){
+  if(audio?.state==='running'){
+    const tone=audio.createOscillator(),gain=audio.createGain()
+    tone.frequency.value=740
+    gain.gain.value=.12
+    gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.7)
+    tone.connect(gain).connect(audio.destination)
+    tone.start();tone.stop(audio.currentTime+.72)
+  }
+}
+let alertWorker
+function prepareWorker(){
+  if(location.protocol==='file:' || !navigator.serviceWorker)return
+  alertWorker??=navigator.serviceWorker.register('./sw.js')
+    .then(()=>navigator.serviceWorker.ready).catch(()=>null)
+}
+function alertError(){
+  $('alertInfo').textContent='Could not display the alert. Check site permissions and system notifications, then try again.'
+}
+async function sendAlert(test=false){
+  if(window.Notification?.permission!=='granted')return
+  const title=test?'PawBreak · Test alert':'PawBreak · Time for a break!'
+  const options={body:test?'Your desktop alerts are working.':s.prompt,tag:test?'pawbreak-test':'pawbreak',data:{url:location.href}}
+  if(test)$('alertInfo').textContent='If no banner appears, check system notifications for your browser and Focus mode.'
+  prepareWorker()
+  if(alertWorker){
+    try{
+      const worker=await Promise.race([alertWorker,new Promise(resolve=>setTimeout(()=>resolve(null),1200))])
+      if(worker){
+        await worker.showNotification(title,options)
+        return
+      }
+    }catch{/* Fall back to a page notification. */}
+  }
+  try{
+    const n=new Notification(title,options)
+    n.onerror=alertError
+    n.onclick=()=>{window.focus();selectTab('focus');n.close()}
+  }catch{alertError()}
+}
+function notify(){
+  void sendAlert()
+  playSound()
+}
+function alerts(){
+  const p=window.Notification?.permission
+  $('alerts').textContent=({granted:'Test alert',denied:'Alerts blocked',default:'Enable alerts'})[p]||'Alerts unavailable'
+  $('alerts').disabled=!p||p==='denied'
+  if(p==='granted')prepareWorker()
+}
+$('alerts').onclick=async()=>{
+  try{
+    if(Notification.permission==='default')await Notification.requestPermission()
+    await sendAlert(true)
+  }catch{alertError()}finally{alerts()}
+}
+function render(){
+  const done=s.phase==='break'
+  $('choices').hidden=done
+  for(const b of $('choices').children){
+    b.disabled=s.phase!=='ready'
+    b.setAttribute('aria-pressed',String(+b.dataset.time===s.duration))
+  }
+  $('status').textContent={ready:'Ready to focus',running:'Focus time',paused:'Paused',break:'Time for a break!'}[s.phase]
+  if(s.events?.length&&!done)$('status').textContent=eventText(s.events.at(-1),s.token)
+  $('start').textContent={ready:'▶　Start focus',running:'Ⅱ　Pause',paused:'▶　Resume',break:'Break done · Collect cat'}[s.phase]
+  $('hint').textContent=done?s.prompt:s.phase==='ready'?'Finish a focus session and take a break to collect a cat.':'Keep this tab open. You can switch to another tab.'
+  $('mascot').hidden=done
+  $('clock').hidden=done
+  $('preview').hidden=!done
+  $('caption').textContent=s.words||''
+  $('custom').hidden=s.phase!=='ready'
+  if(done)picture($('reward'),s.id)
+  clock()
+}
+// Keep the countdown in Safari's title before its tab is backgrounded.
+const safariTitle=/Version\/.*Safari\//.test(navigator.userAgent)
+function clock(){
+  const t=display(remaining(s,Date.now()))
+  $('clock').textContent=t
+  const title=tabTitle(s.phase,t,safariTitle || document.hidden || !document.hasFocus() || $('timer').hidden)
+  const visibleTitle=safariTitle && ['running','paused'].includes(s.phase)
+    ? t+(s.phase==='paused'?' — Paused':' — Focusing') : title
+  if(document.title!==visibleTitle)document.title=visibleTitle
+}
+function tick(){
+  if(s.phase!=='running')return
+  if(remaining(s,Date.now())>0){
+    if(!$('history').hidden){
+      const cell=$('entries').rows[0]?.cells[1]
+      if(cell)cell.textContent=elapsedText(logEntry(s,Date.now()).elapsed)
+    }
+    return clock()
+  }
+  s={...s,phase:'break',left:0,prompt:prompts[Math.floor(Math.random()*prompts.length)]}
+  save();selectTab('focus');render();notify()
+}
+function reset(duration){
+  const entry=logEntry(s,Date.now(),true)
+  if(entry)(data.history??=[]).unshift(entry)
+  s=fresh(duration)
+  $('message').textContent=''
+  save();render()
+}
+for(const b of $('choices').children)b.onclick=()=>reset(+b.dataset.time)
+$('reset').onclick=()=>reset(s.duration)
+$('start').onclick=()=>{
+  unlockSound()
+  if(s.phase==='break'){
+    data.cats.unshift({duration:s.duration,date:Date.now(),id:s.id,tag:s.id?s.tag:'',words:s.words})
+    reset(s.duration);collection();selectTab('gallery');return
+  }
+  if(s.phase==='running'&&!remaining(s,Date.now()))return tick()
+  const first=s.phase==='ready'
+  s=toggle(s,Date.now())
+  if(first){
+    s.token=Date.now()
+    s.tag=$('tag').value.trim()
+    s.words=$('words').value.trim()
+    loadCat(s)
+  }
+  save();render()
+}
+window.addEventListener('storage',e=>{
+  if(e.key===key&&e.newValue){data=JSON.parse(e.newValue);s=data.session;collection();render();renderLog()}
+})
+for(const event of ['blur','focus','pageshow']){
+  window.addEventListener(event,()=>{tick();clock()})
+}
+document.addEventListener('visibilitychange',()=>{tick();clock();alerts();collection()})
+alerts();collection();render();tick()
+if(s.token&&!s.id)loadCat(s)
+setInterval(tick,250)
+
+$('download').onclick=async()=>{
+  const button=$('download')
+  const displayed=$('expanded').src
+  const source=displayed.replace(/\?width=480$/,'')
+  button.disabled=true
+  $('downloadError').hidden=true
+  try{
+    const response=await fetch(source,{signal:AbortSignal.timeout(15000)})
+    if(!response.ok)throw Error('Photo unavailable')
+    const blob=await response.blob()
+    const extension={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif','image/svg+xml':'svg'}[blob.type.split(';')[0]]
+    if(!extension||!blob.size)throw Error('Invalid photo')
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(blob)
+    link.download='PawBreak-'+Date.now()+'.'+extension
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+  }catch{
+    if($('expanded').src===displayed)$('downloadError').hidden=false
+  }finally{
+    button.disabled=false
+  }
+}
+</script></body></html>

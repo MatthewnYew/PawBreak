@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PawBreak</title><link rel="icon" href="cat.svg"><link rel="stylesheet" href="style.css"></head>
+<body><header><strong><img src="cat.svg" alt="">PawBreak</strong><button id="alerts">Enable alerts</button></header>
+<main><p id="alertInfo" role="status"></p><nav><button id="focus" aria-pressed="true">Focus timer</button><button id="gallery" aria-pressed="false">My cats · 0</button><button id="log" aria-pressed="false">Log</button></nav>
+<aside id="saveNotice" role="status" hidden><b>Before you close PawBreak</b>
+<span id="saveReason"></span> Open a photo in My Cats and choose Download to keep a copy.</aside>
+<section id="timer">
+<img id="mascot" src="cat.svg" alt="Sleeping ginger cat">
+<div class="panel">
+<div id="status" aria-live="polite">Ready to focus</div>
+<div id="clock" role="timer">25:00</div>
+<div class="snapshot" id="preview" hidden><img id="reward" src="cat.svg" alt="Your break companion"><span id="caption"></span></div>
+<div id="choices"><button data-time="1500">25 min</button><button data-time="2700">45 min</button><button data-time="3600">60 min</button><button data-time="10">10s demo</button></div>
+<div id="custom">
+<label>Cat tag<input id="tag" list="tags" placeholder="Pick or type a tag" maxlength="40" autocomplete="off"></label>
+<datalist id="tags"><option value="cute"><option value="orange"><option value="sleepy"><option value="funny"><option value="kitten"><option value="black"><option value="fluffy"></datalist>
+<label>Photo text<input id="words" placeholder="You earned this break!" maxlength="60"></label>
+</div>
+<div class="actions"><button class="primary" id="start">▶　Start focus</button><button id="reset" aria-label="Reset timer" title="Reset timer">↺</button></div>
+<p id="hint">Finish a focus session and take a break to collect a cat.</p>
+</div></section>
+<section id="shelf" hidden><h1>My cats</h1><p id="empty">Take your first break to meet a cat.</p><div id="cards"></div></section>
+<section id="history" hidden>
+<h1>Focus log</h1>
+<p id="noSessions">Start a timer to record your first session.</p>
+<table id="sessions" hidden><thead><tr><th>Started</th><th>Focused</th><th>Status</th></tr></thead><tbody id="entries"></tbody></table>
+</section>
+<p id="message" role="status"></p>
+<footer><span>Today</span><b id="minutes"></b><b id="breaks"></b></footer>
+<small>Cat photos by <a href="https://cataas.com">Cataas</a></small>
+</main>
+<dialog id="viewer" aria-label="Collected cat photo">
+  <div class="viewer-body">
+    <div class="viewer-bar"><span id="details"></span><button id="download" aria-label="Download photo">↓ Download</button><button id="dismiss" aria-label="Close photo" autofocus>×</button></div>
+    <p id="downloadError" role="status" hidden>Download unavailable. <a id="original" target="_blank" rel="noopener">Open photo to save it</a></p>
+    <img id="expanded" alt="Collected cat">
+    <strong id="fullCaption"></strong>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script></body></html>
